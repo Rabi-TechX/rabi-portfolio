@@ -2631,3 +2631,322 @@ main {
 .back-to-top-btn:hover {
   transform: translateY(-3px);
 }
+
+/* ==========================================================================
+   DEVELOPER JOURNEY TIMELINE
+   ========================================================================== */
+.journey-timeline {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-left: 3.5rem;
+}
+
+.journey-line {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.35rem;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(0, 217, 255, 0.7), rgba(0, 102, 255, 0.35), rgba(255, 255, 255, 0.08));
+}
+
+.journey-item {
+  position: relative;
+}
+
+.journey-node {
+  position: absolute;
+  left: -3.5rem;
+  top: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0a0e17;
+  border: 2px solid rgba(0, 217, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.25);
+  z-index: 2;
+}
+
+.journey-node.active-node {
+  background: var(--grad-cyan-blue);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 25px rgba(0, 217, 255, 0.55);
+}
+
+.journey-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  transition: transform var(--trans-smooth), border-color var(--trans-smooth), box-shadow var(--trans-smooth);
+}
+
+.journey-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 217, 255, 0.45);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 217, 255, 0.15);
+}
+
+.journey-card.active-card {
+  border-color: rgba(0, 217, 255, 0.4);
+  box-shadow: var(--shadow-card), 0 0 28px rgba(0, 102, 255, 0.14);
+}
+
+.journey-stage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.journey-stage-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+}
+
+.journey-stage-badge.current {
+  color: #34D399;
+}
+
+.journey-tech-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #E2E8F0;
+  background: rgba(0, 102, 255, 0.15);
+  border: 1px solid rgba(0, 102, 255, 0.35);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.journey-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.45rem;
+}
+
+.journey-desc {
+  font-size: 0.94rem;
+  color: #CBD5E1;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   IN DEVELOPMENT — ANIMATED CONCEPT PLACEHOLDERS
+   ========================================================================== */
+.concept-status-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #FDE68A;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+}
+
+.placeholder-preview {
+  position: relative;
+  height: 84px;
+  border-radius: var(--radius-md);
+  background: rgba(5, 9, 18, 0.75);
+  border: 1px dashed rgba(0, 217, 255, 0.25);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.placeholder-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(0, 217, 255, 0.1) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: conceptShimmer 2.8s linear infinite;
+}
+
+@keyframes conceptShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.placeholder-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   CONTACT FORM VALIDATION & FEEDBACK
+   ========================================================================== */
+.form-input.invalid,
+.form-textarea.invalid {
+  border-color: #F43F5E;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.25);
+}
+
+.form-error {
+  display: block;
+  min-height: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #FB7185;
+  margin-top: 0.35rem;
+}
+
+.form-feedback {
+  display: none;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.form-feedback.success {
+  display: block;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6EE7B7;
+}
+
+.form-feedback.error {
+  display: block;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #FDA4AF;
+}
+
+.form-feedback a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE NAVIGATION & MOBILE LAYOUT FIXES
+   ========================================================================== */
+@media (max-width: 992px) {
+  .floating-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .site-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .hero-section {
+    padding: calc(var(--header-height) + 1.5rem) 1.25rem 4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .status-pill {
+    display: none;
+  }
+
+  .hero-name {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+    word-break: break-word;
+  }
+
+  .hero-rotating-roles {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .hologram-frame {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .floating-badge {
+    position: static;
+    margin: 0.75rem auto;
+    width: fit-content;
+  }
+
+  .hero-visual-card {
+    flex-direction: column;
+  }
+
+  .journey-timeline {
+    padding-left: 2.75rem;
+  }
+
+  .journey-line {
+    left: 1rem;
+  }
+
+  .journey-node {
+    left: -2.75rem;
+    width: 34px;
+    height: 34px;
+    font-size: 0.7rem;
+  }
+
+  .journey-card {
+    padding: 1.25rem;
+  }
+
+  .toast-notice {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: RESPECT REDUCED MOTION PREFERENCES
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .light-blob,
+  .holo-avatar-ring,
+  .holo-scanline,
+  .floating-badge,
+  .placeholder-shimmer {
+    animation: none !important;
+  }
+}
+

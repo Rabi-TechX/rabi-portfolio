@@ -12,7 +12,8 @@
     activeSection: 'home',
     audioCtx: null,
     cursor: { x: window.innerWidth / 2, y: window.innerHeight / 2, targetX: window.innerWidth / 2, targetY: window.innerHeight / 2 },
-    isMobile: window.innerWidth <= 768
+    isMobile: window.innerWidth <= 768,
+    prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
   };
 
   // --- WEB AUDIO API HIGH-TECH SOUND SYNTHESIZER ---
@@ -241,25 +242,23 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Animation Loop
-    let clock = new THREE.Clock();
-    const animate = () => {
-      requestAnimationFrame(animate);
+    // Animation Loop (respects reduced motion & pauses when tab is hidden)
+    const clock = new THREE.Clock();
+    let rafId = null;
 
+    const renderFrame = () => {
       const elapsedTime = clock.getElapsedTime();
 
-      // Smooth camera lerp
-      targetX += (mouseX - targetX) * 0.05;
-      targetY += (mouseY - targetY) * 0.05;
+      targetX += (mouseX - targetX) * 0.04;
+      targetY += (mouseY - targetY) * 0.04;
 
-      particleMesh.rotation.y = elapsedTime * 0.03 + targetX * 0.5;
-      particleMesh.rotation.x = elapsedTime * 0.015 + targetY * 0.5;
+      particleMesh.rotation.y = elapsedTime * 0.02 + targetX * 0.4;
+      particleMesh.rotation.x = elapsedTime * 0.01 + targetY * 0.4;
 
-      icosahedron.rotation.y = elapsedTime * 0.25;
-      icosahedron.rotation.x = elapsedTime * 0.15;
-      ringMesh.rotation.z = elapsedTime * 0.5;
+      icosahedron.rotation.y = elapsedTime * 0.16;
+      icosahedron.rotation.x = elapsedTime * 0.1;
+      ringMesh.rotation.z = elapsedTime * 0.35;
 
-      // Adjust position for smaller screens
       if (window.innerWidth <= 992) {
         icosahedron.position.set(0, -6, -8);
       } else {
@@ -269,6 +268,26 @@
       renderer.render(scene, camera);
     };
 
+    if (state.prefersReducedMotion) {
+      renderFrame();
+      return;
+    }
+
+    const animate = () => {
+      if (document.hidden) return;
+      rafId = requestAnimationFrame(animate);
+      renderFrame();
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        animate();
+      }
+    });
+
     animate();
   }
 
@@ -276,7 +295,7 @@
   function initCursor() {
     const dot = document.querySelector('.cursor-dot');
     const glow = document.querySelector('.cursor-glow');
-    if (!dot || !glow || state.isMobile) return;
+    if (!dot || !glow || state.isMobile || state.prefersReducedMotion) return;
 
     window.addEventListener('mousemove', (e) => {
       state.cursor.x = e.clientX;
@@ -314,7 +333,7 @@
 
   // --- MAGNETIC BUTTONS & ELEMENTS ---
   function initMagneticElements() {
-    if (state.isMobile) return;
+    if (state.isMobile || state.prefersReducedMotion) return;
 
     const magnetics = document.querySelectorAll('[data-magnetic]');
     magnetics.forEach((el) => {
@@ -339,7 +358,7 @@
 
   // --- 3D TILT EFFECT ON CARDS ---
   function init3DTilt() {
-    if (state.isMobile) return;
+    if (state.isMobile || state.prefersReducedMotion) return;
 
     const tiltCards = document.querySelectorAll('[data-tilt]');
     tiltCards.forEach((card) => {
@@ -442,17 +461,36 @@
     const mobileOverlay = document.querySelector('.mobile-nav-overlay');
     const mobileLinks = document.querySelectorAll('.mobile-nav-overlay .nav-link');
 
+    function closeMobileMenu() {
+      if (!mobileBtn || !mobileOverlay) return;
+      mobileBtn.classList.remove('active');
+      mobileOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
     if (mobileBtn && mobileOverlay) {
       mobileBtn.addEventListener('click', () => {
-        mobileBtn.classList.toggle('active');
-        mobileOverlay.classList.toggle('open');
+        const isOpen = mobileOverlay.classList.toggle('open');
+        mobileBtn.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
       });
 
       mobileLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileBtn.classList.remove('active');
-          mobileOverlay.classList.remove('open');
-        });
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileOverlay.classList.contains('open')) {
+          closeMobileMenu();
+        }
+      });
+    }
+
+    // Resume Download Placeholder Button
+    const resumeBtn = document.getElementById('resume-download-btn');
+    if (resumeBtn) {
+      resumeBtn.addEventListener('click', () => {
+        showToast('Resume PDF is currently being updated — reach out via email!');
       });
     }
 
@@ -475,7 +513,7 @@
 
   // --- GSAP & SCROLLTRIGGER ANIMATIONS ---
   function startHeroAnimations() {
-    if (typeof gsap === 'undefined') return;
+    if (typeof gsap === 'undefined' || state.prefersReducedMotion) return;
 
     const tl = gsap.timeline();
 
@@ -517,6 +555,7 @@
       scrollReveal('.about-focus-panel', '.about-focus-panel');
       scrollReveal('.skill-card', '.skills-grid', 0.1);
       scrollReveal('.education-card', '.education-card');
+      scrollReveal('.journey-item', '.journey-timeline', 0.12);
       scrollReveal('.sprint-card', '.sprints-grid', 0.12);
 
       ScrollTrigger.refresh();
@@ -620,38 +659,116 @@
     });
   }
 
-  // --- CONTACT FORM & COPY TO CLIPBOARD ---
+  // --- CONTACT FORM (REAL VALIDATION + FORMSUBMIT AJAX) & COPY TO CLIPBOARD ---
   function initContactForm() {
     const form = document.getElementById('contact-form');
     if (form) {
-      form.addEventListener('submit', (e) => {
+      const nameInput = document.getElementById('form-name');
+      const emailInput = document.getElementById('form-email');
+      const subjectInput = document.getElementById('form-subject');
+      const messageInput = document.getElementById('form-message');
+      const feedbackEl = document.getElementById('form-feedback');
+
+      const fields = [
+        { input: nameInput, errEl: document.getElementById('err-name'), validate: (v) => v.trim().length >= 2 ? '' : 'Please enter your name (at least 2 characters).' },
+        { input: emailInput, errEl: document.getElementById('err-email'), validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email address.' },
+        { input: subjectInput, errEl: document.getElementById('err-subject'), validate: (v) => v.trim().length >= 3 ? '' : 'Please enter a subject (at least 3 characters).' },
+        { input: messageInput, errEl: document.getElementById('err-message'), validate: (v) => v.trim().length >= 10 ? '' : 'Please enter a message (at least 10 characters).' }
+      ];
+
+      fields.forEach(({ input, errEl }) => {
+        if (!input) return;
+        input.addEventListener('input', () => {
+          input.classList.remove('invalid');
+          if (errEl) errEl.textContent = '';
+        });
+      });
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (feedbackEl) {
+          feedbackEl.className = 'form-feedback';
+          feedbackEl.textContent = '';
+        }
+
+        let isValid = true;
+        fields.forEach(({ input, errEl, validate }) => {
+          if (!input) return;
+          const errorMsg = validate(input.value);
+          if (errorMsg) {
+            isValid = false;
+            input.classList.add('invalid');
+            if (errEl) errEl.textContent = errorMsg;
+          } else {
+            input.classList.remove('invalid');
+            if (errEl) errEl.textContent = '';
+          }
+        });
+
+        if (!isValid) {
+          showToast('Please fix the highlighted form fields.');
+          return;
+        }
+
         const submitBtn = form.querySelector('.form-submit-btn');
         const origText = submitBtn.innerHTML;
-
-        submitBtn.innerHTML = `<span>Transmitting...</span>`;
+        submitBtn.innerHTML = '<span>Transmitting...</span>';
         submitBtn.disabled = true;
 
-        setTimeout(() => {
-          submitBtn.innerHTML = `<span>✓ Transmission Sent!</span>`;
-          showToast('Message transmitted successfully! Thank you for connecting.');
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-          if (typeof confetti === 'function') {
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/jharabi642@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name: nameInput.value.trim(),
+              email: emailInput.value.trim(),
+              subject: subjectInput.value.trim(),
+              message: messageInput.value.trim(),
+              _subject: `Portfolio Contact: ${subjectInput.value.trim()}`
+            }),
+            signal: controller.signal
+          });
+
+          clearTimeout(timeoutId);
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok || (result.success !== 'true' && result.success !== true)) {
+            throw new Error(result.message || 'Message delivery failed.');
+          }
+
+          if (feedbackEl) {
+            feedbackEl.className = 'form-feedback success';
+            feedbackEl.textContent = '✓ Message sent successfully! Thank you for reaching out.';
+          }
+          showToast('Message transmitted successfully!');
+
+          if (typeof confetti === 'function' && !state.prefersReducedMotion) {
             confetti({
-              particleCount: 80,
-              spread: 70,
+              particleCount: 70,
+              spread: 65,
               origin: { y: 0.6 },
               colors: ['#00D9FF', '#0066FF', '#FFFFFF']
             });
           }
 
           form.reset();
-
-          setTimeout(() => {
-            submitBtn.innerHTML = origText;
-            submitBtn.disabled = false;
-          }, 3500);
-        }, 1200);
+        } catch (err) {
+          clearTimeout(timeoutId);
+          if (feedbackEl) {
+            feedbackEl.className = 'form-feedback error';
+            feedbackEl.innerHTML = `✕ Unable to send message automatically (${err.name === 'AbortError' ? 'request timed out' : 'network/service error'}). Please email directly at <a href="mailto:jharabi642@gmail.com">jharabi642@gmail.com</a>.`;
+          }
+          showToast('Submission failed. Please email directly.');
+        } finally {
+          submitBtn.innerHTML = origText;
+          submitBtn.disabled = false;
+        }
       });
     }
 
@@ -661,9 +778,15 @@
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const textToCopy = btn.getAttribute('data-copy') || 'jharabi642@gmail.com';
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          showToast(`Copied to clipboard: ${textToCopy}`);
-        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            showToast(`Copied to clipboard: ${textToCopy}`);
+          }).catch(() => {
+            showToast(`Email: ${textToCopy}`);
+          });
+        } else {
+          showToast(`Email: ${textToCopy}`);
+        }
       });
     });
   }
@@ -691,6 +814,10 @@
     if (!totalEl) return;
 
     function animateCount(el, target) {
+      if (state.prefersReducedMotion) {
+        el.textContent = target;
+        return;
+      }
       const start = parseInt(el.textContent, 10) || 0;
       if (start === target) {
         el.textContent = target;
@@ -734,8 +861,12 @@
 
     async function fetchStats(manual = false) {
       if (refreshBtn) refreshBtn.classList.add('spinning');
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+
       try {
-        const res = await fetch(apiUrl);
+        const res = await fetch(apiUrl, { signal: controller.signal });
+        clearTimeout(timeoutId);
         if (!res.ok) throw new Error('API unavailable');
         const data = await res.json();
         if (typeof data.totalSolved !== 'number') throw new Error('Invalid payload');
@@ -770,18 +901,19 @@
         }
         if (manual) showToast(`Synced live LeetCode stats: ${data.totalSolved} solved!`);
       } catch (err) {
+        clearTimeout(timeoutId);
         if (syncStatus) {
-          syncStatus.innerHTML = `<span class="status-dot"></span><span>CACHED SNAPSHOT • @${username}</span>`;
+          syncStatus.innerHTML = `<span class="status-dot" style="background:#FBBF24;box-shadow:0 0 8px #FBBF24;"></span><span>OFFLINE / SNAPSHOT • @${username}</span>`;
         }
         if (recentList && recentList.textContent.includes('Loading')) {
           recentList.innerHTML = `
             <a href="https://leetcode.com/u/Rabijha_69/" target="_blank" rel="noopener noreferrer" class="lc-recent-item">
-              <span class="lc-recent-title">View latest submissions on LeetCode</span>
+              <span class="lc-recent-title">Unable to load live feed — view on LeetCode</span>
               <span class="lc-recent-badge">Profile ↗</span>
             </a>
           `;
         }
-        if (manual) showToast('Could not reach live API; showing latest snapshot.');
+        if (manual) showToast('Could not reach live LeetCode API; showing cached snapshot.');
       } finally {
         if (refreshBtn) refreshBtn.classList.remove('spinning');
       }
