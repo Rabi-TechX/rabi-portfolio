@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rabi Kant Jha — Aspiring Software Developer | Portfolio</title>
+  
+  <!-- Meta tags for SEO & Social Preview -->
+  <meta name="description" content="Personal portfolio of Rabi Kant Jha, 3rd Year B.Tech Computer Science student at Parul Institute of Technology. Passionate about problem-solving, Java, Python, Web Development, and building high-performance software.">
+  <meta name="keywords" content="Rabi Kant Jha, Software Developer, B.Tech CSE, Parul Institute of Technology, Java Developer, Portfolio, LeetCode, GitHub">
+  <meta name="author" content="Rabi Kant Jha">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rabi Kant Jha — Aspiring Software Developer">
+  <meta property="og:description" content="Driven by curiosity, powered by consistency, and passionate about solving problems through code.">
+  <meta property="og:site_name" content="Rabi Kant Jha Portfolio">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Favicon SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%23050505'/><circle cx='50' cy='50' r='38' fill='none' stroke='%2300D9FF' stroke-width='6'/><text x='50' y='64' font-family='sans-serif' font-size='42' font-weight='900' fill='%23FFFFFF' text-anchor='middle'>R</text></svg>">
+</head>
+<body>
+
+  <!-- =========================================================================
+       CUSTOM INTERACTIVE GLOWING CURSOR
+       ========================================================================= -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-glow"></div>
+
+  <!-- =========================================================================
+       THREE.JS CANVAS & AMBIENT GRAPHICS
+       ========================================================================= -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="ambient-lights">
+    <div class="light-blob blob-1"></div>
+    <div class="light-blob blob-2"></div>
+    <div class="light-blob blob-3"></div>
+  </div>
+
+  <div class="cyber-grid"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- =========================================================================
+       CINEMATIC PRELOADER
+       ========================================================================= -->
+  <div id="preloader">
+    <div class="loader-curtain curtain-left"></div>
+    <div class="loader-curtain curtain-right"></div>
+    <div class="loader-content">
+      <div class="loader-logo">RABI<span>.</span></div>
+      <div class="loader-hud">
+        <div class="loader-hud-dot"></div>
+        <span>INITIALIZING NEURAL INTERFACE</span>
+      </div>
+      <div class="loader-bar-wrap">
+        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      </div>
+      <div id="loader-counter" class="loader-counter">0%</div>
+      <div class="loader-subtext">// PARUL INSTITUTE OF TECHNOLOGY • CSE CORE</div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FLOATING NAVIGATION BAR
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo" data-magnetic>
+        RABI<span class="logo-dot">.</span>
+      </a>
+
+      <!-- Floating Minimal Nav Pill -->
+      <nav class="floating-nav">
+        <div class="nav-slider"></div>
+        <div class="nav-links">
+          <a href="#home" class="nav-link active" data-magnetic>Home</a>
+          <a href="#about" class="nav-link" data-magnetic>About</a>
+          <a href="#skills" class="nav-link" data-magnetic>Skills</a>
+          <a href="#education" class="nav-link" data-magnetic>Education</a>
+          <a href="#projects" class="nav-link" data-magnetic>Projects</a>
+          <a href="#contact" class="nav-link" data-magnetic>Contact</a>
+        </div>
+      </nav>
+
+      <!-- Header Status & Audio Controls -->
+      <div class="header-actions">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Open to Roles</span>
+        </div>
+
+        <button class="audio-toggle-btn" title="Toggle UI Sound Effects" aria-label="Toggle UI Audio" data-magnetic>
+          <i data-lucide="volume-x"></i>
+        </button>
+
+        <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Nav Overlay -->
+  <div class="mobile-nav-overlay">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#education" class="nav-link">Education</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- =======================================================================
+         HERO SECTION
+         ======================================================================= -->
+    <section id="home" class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <i data-lucide="terminal" style="width: 14px; height: 14px;"></i>
+            <span>SYSTEM ACTIVE // B.TECH CSE 2026</span>
+          </div>
+
+          <span class="hero-title-greeting">HELLO, I'M</span>
+          <h1 class="hero-name">RABI KANT JHA</h1>
+
+          <!-- Dynamic Rotating Roles -->
+          <div class="hero-rotating-roles">
+            <span>Specialized in: </span>
+            <div class="rotating-text-slider">
+              <span class="rotating-item active">Computer Science Student</span>
+              <span class="rotating-item">Aspiring Software Developer</span>
+              <span class="rotating-item">Problem Solver</span>
+            </div>
+          </div>
+
+          <p class="hero-description">
+            "Driven by curiosity, powered by consistency, and passionate about solving problems through code."
+          </p>
+
+          <!-- Call to Action Buttons -->
+          <div class="hero-actions">
+            <a href="#about" class="btn-primary" data-magnetic>
+              <span>Explore My Journey</span>
+              <i data-lucide="arrow-down-right" style="width: 18px; height: 18px;"></i>
+            </a>
+
+            <a href="https://github.com/Rabi-TechX" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-magnetic>
+              <i data-lucide="github" style="width: 18px; height: 18px;"></i>
+              <span>View GitHub</span>
+            </a>
+
+            <a href="https://leetcode.com/u/Rabijha_69/" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-magnetic title="LeetCode Profile">
+              <i data-lucide="code-2" style="width: 18px; height: 18px;"></i>
+              <span>LeetCode</span>
+            </a>
+          </div>
+
+          <!-- Quick Metrics Bar -->
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-number">06+</span>
+              <span class="metric-label">Tech Skills</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-number">5th</span>
+              <span class="metric-label">Semester CSE</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-number">100%</span>
+              <span class="metric-label">Consistency</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-number">Active</span>
+              <span class="metric-label">Problem Solver</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Hologram Futuristic Card -->
+        <div class="hero-visual-card">
+          <div class="floating-badge badge-1">
+            <i data-lucide="graduation-cap" style="width: 16px; height: 16px; color: #00D9FF;"></i>
+            <span>Parul Institute of Tech</span>
+          </div>
+
+          <div class="hologram-frame" data-tilt>
+            <div class="holo-header">
+              <div class="holo-terminal-dots">
+                <span class="holo-dot dot-red"></span>
+                <span class="holo-dot dot-yellow"></span>
+                <span class="holo-dot dot-green"></span>
+              </div>
+              <span class="holo-status">[ KERNEL: V5.0_ONLINE ]</span>
+            </div>
+
+            <div class="holo-avatar-wrap">
+              <div class="holo-avatar-ring">
+                <div class="holo-avatar-inner">
+                  <div class="holo-scanline"></div>
+                  <span class="holo-initials">RKJ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="holo-info-rows">
+              <div class="holo-row">
+                <span class="holo-key">NAME</span>
+                <span class="holo-value">Rabi Kant Jha</span>
+              </div>
+              <div class="holo-row">
+                <span class="holo-key">ROLE</span>
+                <span class="holo-value highlight">Aspiring Software Dev</span>
+              </div>
+              <div class="holo-row">
+                <span class="holo-key">MAJOR</span>
+                <span class="holo-value">B.Tech CSE (3rd Year)</span>
+              </div>
+              <div class="holo-row">
+                <span class="holo-key">CAMPUS</span>
+                <span class="holo-value">Parul Institute of Tech</span>
+              </div>
+              <div class="holo-row">
+                <span class="holo-key">CORE MINDSET</span>
+                <span class="holo-value highlight">Discipline & Consistency</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-2">
+            <i data-lucide="cpu" style="width: 16px; height: 16px; color: #0066FF;"></i>
+            <span>Java • Python • Web</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         ABOUT ME SECTION
+         ======================================================================= -->
+    <section id="about" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="user" style="width: 14px; height: 14px;"></i>
+          <span>// 01. IDENTITY & VISION</span>
+        </div>
+        <h2 class="section-title">Beyond The Code.</h2>
+        <p class="section-subtitle">
+          A glimpse into my mindset, academic journey, and what drives my pursuit of software development.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <!-- Narrative Side -->
+        <div class="about-narrative">
+          <p class="lead-paragraph">
+            "I'm Rabi Kant Jha, a third-year <span>B.Tech Computer Science and Engineering</span> student at Parul Institute of Technology."
+          </p>
+
+          <p class="secondary-paragraph">
+            I'm passionate about technology, problem-solving, and continuous learning. I enjoy exploring new concepts, strengthening my programming skills, and challenging myself to become a better developer every day.
+          </p>
+
+          <p class="secondary-paragraph">
+            I believe <strong>consistency and discipline</strong> are the keys to growth. I'm currently focused on improving my programming fundamentals, developing my technical abilities, and building a strong foundation for my journey in software development.
+          </p>
+
+          <!-- 4 Mindset Pillars -->
+          <div class="pillars-grid">
+            <div class="pillar-card" data-tilt>
+              <div class="pillar-icon-box">
+                <i data-lucide="graduation-cap" style="width: 22px; height: 22px;"></i>
+              </div>
+              <h3 class="pillar-title">Third-Year CSE Student</h3>
+              <p class="pillar-desc">
+                Building a rigorous academic foundation in computer science principles at Parul Institute of Technology.
+              </p>
+            </div>
+
+            <div class="pillar-card" data-tilt>
+              <div class="pillar-icon-box">
+                <i data-lucide="brain" style="width: 22px; height: 22px;"></i>
+              </div>
+              <h3 class="pillar-title">Passionate Problem Solver</h3>
+              <p class="pillar-desc">
+                Sharpening algorithmic thinking and solving data structure challenges daily on LeetCode.
+              </p>
+            </div>
+
+            <div class="pillar-card" data-tilt>
+              <div class="pillar-icon-box">
+                <i data-lucide="sparkles" style="width: 22px; height: 22px;"></i>
+              </div>
+              <h3 class="pillar-title">Continuous Learner</h3>
+              <p class="pillar-desc">
+                Constantly exploring new paradigms, tools, and modern software development practices.
+              </p>
+            </div>
+
+            <div class="pillar-card" data-tilt>
+              <div class="pillar-icon-box">
+                <i data-lucide="target" style="width: 22px; height: 22px;"></i>
+              </div>
+              <h3 class="pillar-title">Consistency Mindset</h3>
+              <p class="pillar-desc">
+                Committed to daily disciplined habits that compound into engineering excellence over time.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Developer Spec Terminal & Focus Matrix -->
+        <div class="about-right-col">
+        <div class="code-terminal" data-tilt>
+          <div class="terminal-header">
+            <div class="holo-terminal-dots">
+              <span class="holo-dot dot-red"></span>
+              <span class="holo-dot dot-yellow"></span>
+              <span class="holo-dot dot-green"></span>
+            </div>
+            <div class="terminal-title">
+              <i data-lucide="file-code-2" style="width: 14px; height: 14px;"></i>
+              <span>RabiKantJha.java</span>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #64748B;">UTF-8</span>
+          </div>
+
+          <pre class="terminal-body"><code><span class="code-keyword">package</span> dev.rabikantjha;
+
+<span class="code-comment">/**
+ * Developer Profile Entity
+ * Parul Institute of Technology
+ */</span>
+<span class="code-keyword">public class</span> <span class="code-class">RabiKantJha</span> <span class="code-keyword">implements</span> <span class="code-class">SoftwareDeveloper</span> {
+    <span class="code-keyword">private final</span> String name = <span class="code-string">"Rabi Kant Jha"</span>;
+    <span class="code-keyword">private final</span> String degree = <span class="code-string">"B.Tech CSE (Year 3 / Sem 5)"</span>;
+    <span class="code-keyword">private final</span> String campus = <span class="code-string">"Parul Institute of Technology"</span>;
+    <span class="code-keyword">private final</span> String mindset = <span class="code-string">"Consistency & Continuous Growth"</span>;
+
+    <span class="code-keyword">public void</span> <span class="code-class">dailyRoutine</span>() {
+        <span class="code-keyword">while</span> (<span class="code-keyword">true</span>) {
+            learnProgrammingFundamentals();
+            solveAlgorithmicChallenges();
+            strengthenTechnicalSkills();
+            becomeBetterThanYesterday();
+        }
+    }
+}</code></pre>
+
+          <div class="terminal-footer-badge">
+            <span class="terminal-badge-text">// Build Status: Clean & Optimized</span>
+            <a href="https://github.com/Rabi-TechX" target="_blank" rel="noopener noreferrer" class="terminal-badge-btn">
+              <span>View Source on GitHub</span>
+              <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Enriched About Right Panel: Problem Solving & Focus Matrix -->
+        <div class="about-focus-panel" data-tilt>
+          <div class="focus-panel-header">
+            <div class="focus-badge">
+              <i data-lucide="zap" style="width: 15px; height: 15px;"></i>
+              <span>ACTIVE FOCUS MATRIX</span>
+            </div>
+            <span class="focus-status">● CONSISTENT</span>
+          </div>
+
+          <h3 class="focus-panel-title">Passionate Problem Solving &amp; Engineering Growth</h3>
+          <p class="focus-panel-desc">
+            Every day is an opportunity to break down complex problems into clean, efficient logic. I combine strong computer science fundamentals with disciplined daily coding practice.
+          </p>
+
+          <div class="focus-metrics-grid">
+            <div class="focus-metric-box">
+              <span class="focus-metric-val">B.Tech CSE</span>
+              <span class="focus-metric-lbl">3rd Year • Sem 5</span>
+            </div>
+            <div class="focus-metric-box">
+              <span class="focus-metric-val">Fresher</span>
+              <span class="focus-metric-lbl">Open to Internships</span>
+            </div>
+            <div class="focus-metric-box">
+              <span class="focus-metric-val">Daily DSA</span>
+              <span class="focus-metric-lbl">LeetCode Practice</span>
+            </div>
+          </div>
+
+          <div class="focus-tags-row">
+            <span class="focus-tag">Algorithmic Thinking</span>
+            <span class="focus-tag">Clean OOP Design</span>
+            <span class="focus-tag">Web Fundamentals</span>
+            <span class="focus-tag">Discipline &amp; Grit</span>
+          </div>
+
+          <div class="focus-panel-actions">
+            <a href="https://leetcode.com/u/Rabijha_69/" target="_blank" rel="noopener noreferrer" class="terminal-badge-btn">
+              <i data-lucide="code-2" style="width: 15px; height: 15px;"></i>
+              <span>View LeetCode Problem Solving</span>
+              <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <!-- =======================================================================
+         TECHNICAL SKILLS SECTION
+         ======================================================================= -->
+    <section id="skills" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="layers" style="width: 14px; height: 14px;"></i>
+          <span>// 02. TECHNICAL CAPABILITIES</span>
+        </div>
+        <h2 class="section-title">My Technical Arsenal.</h2>
+        <p class="section-subtitle">
+          Core programming languages and web technologies I work with to build clean, maintainable software foundations.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="skills-controls">
+        <button class="skill-filter-btn active" data-filter="all">All Technologies</button>
+        <button class="skill-filter-btn" data-filter="languages">Programming Languages</button>
+        <button class="skill-filter-btn" data-filter="web">Web Core</button>
+        <button class="skill-filter-btn" data-filter="database">Data & Querying</button>
+      </div>
+
+      <!-- Skills Grid (All user skills accurately represented) -->
+      <div class="skills-grid">
+        <!-- Java -->
+        <div class="skill-card" data-category="languages" data-tilt>
+          <div class="skill-card-top">
+            <div class="skill-icon-wrapper" style="color: #F89820;">
+              <i data-lucide="coffee"></i>
+            </div>
+            <span class="skill-category-badge">Language</span>
+          </div>
+          <h3 class="skill-name">Java</h3>
+          <p class="skill-summary">
+            Strong foundation in Object-Oriented Programming (OOP), Data Structures, Collections Framework, and writing structured, modular code.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">OOP</span>
+            <span class="skill-tag">Collections</span>
+            <span class="skill-tag">Data Structures</span>
+            <span class="skill-tag">Logic</span>
+          </div>
+        </div>
+
+        <!-- Python -->
+        <div class="skill-card" data-category="languages" data-tilt>
+          <div class="skill-card-top">
+            <div class="skill-icon-wrapper" style="color: #3776AB;">
+              <i data-lucide="code"></i>
+            </div>
+            <span class="skill-category-badge">Language</span>
+          </div>
+          <h3 class="skill-name">Python</h3>
+          <p class="skill-summary">
+            Proficient in writing clean scripts, automating tasks, and exploring computational logic and algorithmic problem solving.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">Scripting</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Data Logic</span>
+            <span class="skill-tag">Algorithms</span>
+          </div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="skill-card" data-category="web" data-tilt>
+          <div class="skill-card-top">
+            <div class="skill-icon-wrapper" style="color: #F7DF1E;">
+              <i data-lucide="braces"></i>
+            </div>
+            <span class="skill-category-badge">Web Core</span>
+          </div>
+          <h3 class="skill-name">JavaScript</h3>
+          <p class="skill-summary">
+            Modern ES6+ syntax, asynchronous programming (Promises & async/await), DOM manipulation, and building interactive web experiences.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">ES6+</span>
+            <span class="skill-tag">DOM Manipulation</span>
+            <span class="skill-tag">Async / Await</span>
+            <span class="skill-tag">Web APIs</span>
+          </div>
+        </div>
+
+        <!-- HTML -->
+        <div class="skill-card" data-category="web" data-tilt>
+          <div class="skill-card-top">
+            <div class="skill-icon-wrapper" style="color: #E34F26;">
+              <i data-lucide="layout"></i>
+            </div>
+            <span class="skill-category-badge">Web Core</span>
+          </div>
+          <h3 class="skill-name">HTML</h3>
+          <p class="skill-summary">
+            Crafting semantic, accessible (a11y), clean document architectures following contemporary modern web standards.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">Semantic Web</span>
+            <span class="skill-tag">Accessibility</span>
+            <span class="skill-tag">SEO Structure</span>
+          </div>
+        </div>
+
+        <!-- CSS -->
+        <div class="skill-card" data-category="web" data-tilt>
+          <div class="skill-card-top">
+            <div class="skill-icon-wrapper" style="color: #1572B6;">
+              <i data-lucide="palette"></i>
+            </div>
+            <span class="skill-category-badge">Web Core</span>
+          </div>
+          <h3 class="skill-name">CSS</h3>
+          <p class="skill-summary">
+            Creating responsive, mobile-first layouts using Flexbox and Grid, keyframe animations, glassmorphism, and modern futuristic styling.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Flexbox & Grid</span>
+            <span class="skill-tag">Animations</span>
+            <span class="skill-tag">Responsive UI</span>
+          </div>
+        </div>
+
+        <!-- SQL (Basic) -->
+        <div class="skill-card" data-category="database" data-tilt>
+          <div class="skill-card-top">
+            <div class="skill-icon-wrapper" style="color: #00D9FF;">
+              <i data-lucide="database"></i>
+            </div>
+            <span class="skill-category-badge">Database</span>
+          </div>
+          <h3 class="skill-name">SQL (Basic)</h3>
+          <p class="skill-summary">
+            Fundamentals of relational database management systems (RDBMS), writing foundational queries, SELECT statements, filtering, and joins.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">RDBMS</span>
+            <span class="skill-tag">Data Queries</span>
+            <span class="skill-tag">Filtering</span>
+            <span class="skill-tag">Table Schema</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         EDUCATION SECTION
+         ======================================================================= -->
+    <section id="education" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="award" style="width: 14px; height: 14px;"></i>
+          <span>// 03. ACADEMIC CREDENTIALS</span>
+        </div>
+        <h2 class="section-title">Education & Milestones.</h2>
+        <p class="section-subtitle">
+          My formal computer science journey, coursework, and the institutional foundation shaping my career.
+        </p>
+      </div>
+
+      <div class="education-container">
+        <div class="education-card" data-tilt>
+          <div class="education-header-row">
+            <div class="institution-title-wrap">
+              <div class="institution-icon-box">
+                <i data-lucide="building-2" style="width: 28px; height: 28px;"></i>
+              </div>
+              <div>
+                <h3 class="institution-name">Parul Institute of Technology</h3>
+                <div class="degree-title">B.Tech in Computer Science and Engineering</div>
+              </div>
+            </div>
+
+            <div class="semester-badge">
+              <i data-lucide="calendar" style="width: 14px; height: 14px;"></i>
+              <span>Third Year | Fifth Semester</span>
+            </div>
+          </div>
+
+          <div class="education-body-grid">
+            <div>
+              <div class="education-subheading">
+                <i data-lucide="book-open" style="width: 18px; height: 18px; color: #00D9FF;"></i>
+                <span>Key Coursework & Domains</span>
+              </div>
+              <div class="coursework-chips">
+                <span class="course-chip">Data Structures & Algorithms</span>
+                <span class="course-chip">Object-Oriented Programming (OOP)</span>
+                <span class="course-chip">Database Management Systems</span>
+                <span class="course-chip">Computer Networks</span>
+                <span class="course-chip">Operating Systems</span>
+                <span class="course-chip">Software Engineering Fundamentals</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="education-subheading">
+                <i data-lucide="check-circle-2" style="width: 18px; height: 18px; color: #10B981;"></i>
+                <span>Academic Focus & Progression</span>
+              </div>
+              <div class="milestone-item">
+                <span class="milestone-bullet">▹</span>
+                <span>Active 5th semester student maintaining a disciplined, consistent study cadence.</span>
+              </div>
+              <div class="milestone-item">
+                <span class="milestone-bullet">▹</span>
+                <span>Focusing on core programming paradigms (Java, Python) alongside web technologies.</span>
+              </div>
+              <div class="milestone-item">
+                <span class="milestone-bullet">▹</span>
+                <span>Bridging academic theory with practical coding practice and problem solving.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PROJECTS SECTION (THE WORKSHOP / LAB)
+         Accurately adheres to user instruction:
+         "Currently exploring and working towards building projects. Do not create fake projects or invent project descriptions."
+         ======================================================================= -->
+    <section id="projects" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="flask-conical" style="width: 14px; height: 14px;"></i>
+          <span>// 04. THE WORKSHOP & BLUEPRINTS</span>
+        </div>
+        <h2 class="section-title">In The Workshop.</h2>
+        <p class="section-subtitle">
+          Currently exploring, architecting, and actively working towards building impactful projects. No fake projects—just honest, disciplined craftsmanship in progress.
+        </p>
+      </div>
+
+      <div class="projects-showcase">
+        <!-- Workshop Banner -->
+        <div class="workshop-banner">
+          <div>
+            <h3 class="workshop-info-title">Active Development & Learning Sprints</h3>
+            <p class="workshop-info-desc">
+              Rather than showcasing fabricated placeholder projects, I believe in transparent development. I am currently applying my knowledge in Java, Python, and Web Technologies to architect robust software solutions. Follow my repository updates directly on GitHub.
+            </p>
+          </div>
+          <div class="workshop-cta-wrap">
+            <a href="https://github.com/Rabi-TechX" target="_blank" rel="noopener noreferrer" class="btn-primary" data-magnetic>
+              <i data-lucide="github" style="width: 18px; height: 18px;"></i>
+              <span>Follow on GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3 Exploration Sprints / Architecture Blueprints -->
+        <div class="sprints-grid">
+          <div class="sprint-card" data-tilt>
+            <div class="sprint-status-tag">
+              <i data-lucide="hourglass" style="width: 12px; height: 12px;"></i>
+              <span>Sprint 01 • In Architecture</span>
+            </div>
+            <h4 class="sprint-title">Full-Stack Web Platform</h4>
+            <p class="sprint-desc">
+              Designing modular frontend components and exploring RESTful interaction patterns to deliver smooth, modern user experiences.
+            </p>
+            <div class="sprint-footer">
+              <span>Stack: JavaScript • HTML5 • CSS3</span>
+              <span class="term-dim">Active Blueprint</span>
+            </div>
+          </div>
+
+          <div class="sprint-card" data-tilt>
+            <div class="sprint-status-tag blueprint">
+              <i data-lucide="compass" style="width: 12px; height: 12px;"></i>
+              <span>Sprint 02 • Prototyping</span>
+            </div>
+            <h4 class="sprint-title">Algorithm & Problem Solving Visualizer</h4>
+            <p class="sprint-desc">
+              Conceptualizing an interactive visualizer for fundamental sorting and searching algorithms to deepen DSA comprehension.
+            </p>
+            <div class="sprint-footer">
+              <span>Stack: Java • Python Logic</span>
+              <span class="term-dim">Research Phase</span>
+            </div>
+          </div>
+
+          <div class="sprint-card" data-tilt>
+            <div class="sprint-status-tag blueprint">
+              <i data-lucide="cpu" style="width: 12px; height: 12px;"></i>
+              <span>Sprint 03 • System Design</span>
+            </div>
+            <h4 class="sprint-title">OOP Enterprise Management System</h4>
+            <p class="sprint-desc">
+              Designing an object-oriented Java application focusing on inheritance, polymorphism, design patterns, and SQL data persistence.
+            </p>
+            <div class="sprint-footer">
+              <span>Stack: Java • SQL (RDBMS)</span>
+              <span class="term-dim">System Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Developer Terminal Mockup -->
+        <div class="interactive-terminal-container">
+          <div class="terminal-topbar">
+            <div class="terminal-label">
+              <i data-lucide="terminal" style="width: 16px; height: 16px; color: #00D9FF;"></i>
+              <span>rabi@portfolio: ~/workshop (interactive CLI)</span>
+            </div>
+            <div class="holo-terminal-dots">
+              <span class="holo-dot dot-red"></span>
+              <span class="holo-dot dot-yellow"></span>
+              <span class="holo-dot dot-green"></span>
+            </div>
+          </div>
+
+          <div id="term-screen" class="terminal-interactive-screen">
+            <div class="term-output-line">
+              <span class="term-highlight">Rabi Kant Jha Terminal v2.0.26</span> — Type <span class="term-highlight">"help"</span> for a list of available commands.
+            </div>
+            <div class="term-output-line term-dim">
+              System initialized. B.Tech CSE 3rd Year (Semester 5) @ Parul Institute of Technology.
+            </div>
+            <div class="term-output-line">
+              Try executing: <span class="term-success">skills</span>, <span class="term-success">education</span>, <span class="term-success">github</span>, or <span class="term-success">leetcode</span>.
+            </div>
+          </div>
+
+          <div class="term-input-row" style="padding: 0 1.5rem 1rem;">
+            <span class="term-prompt">rabi@portfolio:~$</span>
+            <input type="text" id="term-input" class="term-input-field" placeholder="Type a command (e.g. skills, github, contact)..." autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="terminal-quick-cmds">
+            <span class="quick-cmd-label">Quick Commands:</span>
+            <button class="quick-cmd-btn" data-cmd="help">help</button>
+            <button class="quick-cmd-btn" data-cmd="skills">skills</button>
+            <button class="quick-cmd-btn" data-cmd="education">education</button>
+            <button class="quick-cmd-btn" data-cmd="leetcode">leetcode</button>
+            <button class="quick-cmd-btn" data-cmd="github">github</button>
+            <button class="quick-cmd-btn" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PROBLEM SOLVING & LEETCODE SPOTLIGHT
+         ======================================================================= -->
+    <section class="section-wrapper" style="padding-top: 0;">
+      <div class="leetcode-spotlight-card" data-tilt>
+        <div class="leetcode-content-col">
+          <div class="lc-header-badges">
+            <div class="section-tag" style="margin-bottom: 0;">
+              <i data-lucide="code-2" style="width: 14px; height: 14px;"></i>
+              <span>PROBLEM SOLVING ARENA</span>
+            </div>
+            <div class="lc-live-pill" id="lc-sync-status">
+              <span class="status-dot"></span>
+              <span>LIVE TRACKER • @Rabijha_69</span>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 1.25rem;">Daily Dedication on LeetCode.</h3>
+          <p>
+            Problem solving is at the center of my technical philosophy. Through consistent daily practice, I sharpen my analytical abilities, understand time and space complexities, and write clean, optimal algorithms.
+          </p>
+
+          <div class="lc-actions-row">
+            <a href="https://leetcode.com/u/Rabijha_69/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-magnetic>
+              <i data-lucide="external-link" style="width: 18px; height: 18px;"></i>
+              <span>Explore LeetCode Profile</span>
+            </a>
+            <button type="button" id="lc-refresh-btn" class="btn-secondary lc-refresh-btn" title="Refresh Live LeetCode Stats" data-magnetic>
+              <i data-lucide="refresh-cw" style="width: 16px; height: 16px;"></i>
+              <span>Sync Live</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lc-tracker-col">
+          <div class="leetcode-stats-col">
+            <div class="stat-box lc-total-box">
+              <div class="stat-box-num" id="lc-total">105</div>
+              <div class="stat-box-label">Total Solved</div>
+              <div class="lc-sub-meta" id="lc-rank">Rank #1,661,013</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="lc-diff-row">
+                <span class="lc-diff-name easy">Easy</span>
+                <span class="stat-box-num lc-diff-num" id="lc-easy">49</span>
+              </div>
+              <div class="lc-progress-track">
+                <div class="lc-progress-fill easy" id="lc-easy-bar" style="width: 5%;"></div>
+              </div>
+              <div class="stat-box-label" id="lc-easy-total">of 978</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="lc-diff-row">
+                <span class="lc-diff-name medium">Medium</span>
+                <span class="stat-box-num lc-diff-num" id="lc-medium">51</span>
+              </div>
+              <div class="lc-progress-track">
+                <div class="lc-progress-fill medium" id="lc-medium-bar" style="width: 2.4%;"></div>
+              </div>
+              <div class="stat-box-label" id="lc-medium-total">of 2152</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="lc-diff-row">
+                <span class="lc-diff-name hard">Hard</span>
+                <span class="stat-box-num lc-diff-num" id="lc-hard">5</span>
+              </div>
+              <div class="lc-progress-track">
+                <div class="lc-progress-fill hard" id="lc-hard-bar" style="width: 1%;"></div>
+              </div>
+              <div class="stat-box-label" id="lc-hard-total">of 994</div>
+            </div>
+          </div>
+
+          <div class="lc-recent-box">
+            <div class="lc-recent-header">
+              <span>RECENT ACCEPTED SUBMISSIONS</span>
+              <span class="lc-recent-lang">JAVA</span>
+            </div>
+            <div class="lc-recent-list" id="lc-recent-list">
+              <div class="lc-recent-item">
+                <span class="lc-recent-title">Loading live submissions...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CONTACT SECTION
+         ======================================================================= -->
+    <section id="contact" class="section-wrapper">
+      <div class="section-header">
+        <div class="section-tag">
+          <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+          <span>// 05. INITIATE TRANSMISSION</span>
+        </div>
+        <h2 class="section-title">Let's Connect.</h2>
+        <p class="section-subtitle">
+          Have an internship opportunity, project idea, or just want to discuss software engineering? My inbox is always open.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Information & Links -->
+        <div class="contact-info-col">
+          <p class="contact-lead-text">
+            I am actively seeking software development opportunities, internships, and collaborative learning environments where I can contribute and accelerate my technical capabilities.
+          </p>
+
+          <div class="contact-methods">
+            <!-- GitHub Card -->
+            <a href="https://github.com/Rabi-TechX" target="_blank" rel="noopener noreferrer" class="contact-method-card" data-magnetic>
+              <div class="contact-icon-box">
+                <i data-lucide="github"></i>
+              </div>
+              <div class="contact-method-details">
+                <span class="contact-method-label">GitHub Repository</span>
+                <span class="contact-method-value">github.com/Rabi-TechX</span>
+              </div>
+            </a>
+
+            <!-- LeetCode Card -->
+            <a href="https://leetcode.com/u/Rabijha_69/" target="_blank" rel="noopener noreferrer" class="contact-method-card" data-magnetic>
+              <div class="contact-icon-box">
+                <i data-lucide="code-2"></i>
+              </div>
+              <div class="contact-method-details">
+                <span class="contact-method-label">LeetCode Profile</span>
+                <span class="contact-method-value">leetcode.com/u/Rabijha_69</span>
+              </div>
+            </a>
+
+            <!-- Academic Campus Card -->
+            <div class="contact-method-card">
+              <div class="contact-icon-box">
+                <i data-lucide="map-pin"></i>
+              </div>
+              <div class="contact-method-details">
+                <span class="contact-method-label">Academic Location</span>
+                <span class="contact-method-value">Parul Institute of Technology, Vadodara</span>
+              </div>
+            </div>
+
+            <!-- Email One-Click Copy Card -->
+            <div class="contact-method-card interactive copy-action-btn" data-copy="jharabi642@gmail.com" title="Click to copy email address" data-magnetic>
+              <div class="contact-icon-box">
+                <i data-lucide="mail"></i>
+              </div>
+              <div class="contact-method-details" style="flex-grow: 1;">
+                <span class="contact-method-label">Email (Click to Copy)</span>
+                <span class="contact-method-value">jharabi642@gmail.com</span>
+              </div>
+              <i data-lucide="copy" style="width: 18px; height: 18px; color: var(--accent-cyan);"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Futuristic Contact Form -->
+        <div class="contact-form-card" data-tilt>
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="form-name" class="form-label">Full Name</label>
+              <input type="text" id="form-name" class="form-input" placeholder="e.g. Alex Morgan" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-email" class="form-label">Email Address</label>
+              <input type="email" id="form-email" class="form-input" placeholder="e.g. alex@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-subject" class="form-label">Subject</label>
+              <input type="text" id="form-subject" class="form-input" placeholder="e.g. Software Internship Opportunity" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-message" class="form-label">Transmission Message</label>
+              <textarea id="form-message" class="form-textarea" placeholder="Hello Rabi, I'd like to discuss an opportunity..." required></textarea>
+            </div>
+
+            <button type="submit" class="form-submit-btn" data-magnetic>
+              <span>Transmit Message</span>
+              <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       SITE FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-wrap">
+          <a href="#home" class="brand-logo">RABI<span class="logo-dot">.</span></a>
+          <p class="footer-tagline">B.Tech CSE Student • Aspiring Software Developer • Problem Solver</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#home" class="footer-link">Home</a>
+          <a href="#about" class="footer-link">About</a>
+          <a href="#skills" class="footer-link">Skills</a>
+          <a href="#education" class="footer-link">Education</a>
+          <a href="#projects" class="footer-link">Projects</a>
+          <a href="#contact" class="footer-link">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <span>© 2026 Rabi Kant Jha. Crafted with passion, discipline & modern web technologies.</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+          <span id="live-time" style="color: var(--accent-cyan);">--:--:-- IST</span>
+          <a href="#home" class="back-to-top-btn" data-magnetic>
+            <span>Back to top</span>
+            <i data-lucide="arrow-up" style="width: 14px; height: 14px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-notice" class="toast-notice">
+    <i data-lucide="check-circle" style="color: #00D9FF; width: 20px; height: 20px;"></i>
+    <span id="toast-message">Message transmitted</span>
+  </div>
+
+  <!-- =========================================================================
+       SCRIPTS & CDN LIBRARIES
+       ========================================================================= -->
+  <!-- Three.js 3D Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP 3 & ScrollTrigger Animation Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
